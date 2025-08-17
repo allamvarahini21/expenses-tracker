@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Login Page -->
+    <section id="login-page" class="auth-page active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>💰 Expense Tracker</h1>
+                    <p>Welcome back! Please sign in to continue</p>
+                </div>
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">Email Address</label>
+                        <input type="email" class="form-control" id="login-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">Password</label>
+                        <input type="password" class="form-control" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="remember-me" class="checkbox">
+                            <label for="remember-me">Remember me</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width" id="login-btn">
+                        <span class="btn-text">Sign In</span>
+                        <span class="btn-loading loading hidden"></span>
+                    </button>
+                    <div class="auth-links">
+                        <a href="#" id="forgot-password">Forgot your password?</a>
+                    </div>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="show-signup">Create one</a></p>
+                </div>
+                <div id="login-error" class="error-message hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Page -->
+    <section id="signup-page" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>💰 Create Account</h1>
+                    <p>Join us to start tracking your expenses</p>
+                </div>
+                <form id="signup-form" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="signup-name">Full Name</label>
+                        <input type="text" class="form-control" id="signup-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signup-email">Email Address</label>
+                        <input type="email" class="form-control" id="signup-email" placeholder="Enter your email" required>
+                        <div class="input-feedback" id="email-feedback"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signup-password">Password</label>
+                        <input type="password" class="form-control" id="signup-password" placeholder="Create a password" required>
+                        <div class="password-strength" id="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill"></div>
+                            </div>
+                            <div class="strength-text">Password strength: <span></span></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="confirm-password">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirm-password" placeholder="Confirm your password" required>
+                        <div class="input-feedback" id="password-match"></div>
+                    </div>
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms-checkbox" class="checkbox" required>
+                            <label for="terms-checkbox">I agree to the Terms of Service and Privacy Policy</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width" id="signup-btn">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-loading loading hidden"></span>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="show-login">Sign in</a></p>
+                </div>
+                <div id="signup-error" class="error-message hidden"></div>
+                <div id="signup-success" class="success-message hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section id="dashboard-page" class="dashboard-section">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <h1>💰 Expense Tracker</h1>
+                    <div class="header-info">
+                        <div class="user-info">
+                            <span class="welcome-text">Welcome, <span id="user-name">User</span></span>
+                            <button class="btn btn--outline btn--sm" id="logout-btn">Logout</button>
+                        </div>
+                        <span id="current-date"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Navigation -->
+        <nav class="nav">
+            <div class="container">
+                <div class="nav-content">
+                    <button class="nav-btn active" data-page="dashboard">📊 Dashboard</button>
+                    <button class="nav-btn" data-page="transactions">📝 Transactions</button>
+                    <button class="nav-btn" data-page="analytics">📈 Analytics</button>
+                    <button class="nav-btn" data-page="budget">🎯 Budget</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Container -->
+        <main class="main-container">
+            <div class="container">
+                <!-- Dashboard Page -->
+                <section id="dashboard" class="page active">
+                    <!-- Summary Cards -->
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <div class="summary-icon">💸</div>
+                            <div class="summary-info">
+                                <h3>Total Spent</h3>
+                                <p class="summary-amount" id="total-spent">₹0.00</p>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">💰</div>
+                            <div class="summary-info">
+                                <h3>Budget Remaining</h3>
+                                <p class="summary-amount" id="budget-remaining">₹0.00</p>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">🏆</div>
+                            <div class="summary-info">
+                                <h3>Top Category</h3>
+                                <p class="summary-category" id="top-category">-</p>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">📊</div>
+                            <div class="summary-info">
+                                <h3>This Month</h3>
+                                <p class="summary-transactions" id="monthly-transactions">0 transactions</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Budget Progress -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>Budget Progress</h2>
+                            <button class="btn btn--primary" id="manage-budget-btn">Manage Budgets</button>
+                        </div>
+                        <div class="budget-progress" id="budget-progress"></div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>Recent Transactions</h2>
+                            <button class="btn btn--secondary" id="view-all-transactions">View All</button>
+                        </div>
+                        <div class="recent-transactions" id="recent-transactions"></div>
+                    </div>
+                </section>
+
+                <!-- Transactions Page -->
+                <section id="transactions" class="page">
+                    <div class="section-header">
+                        <h2>Transaction History</h2>
+                        <div class="transaction-controls">
+                            <input type="text" class="form-control search-input" id="transaction-search" placeholder="Search transactions...">
+                            <select class="form-control filter-select" id="category-filter">
+                                <option value="">All Categories</option>
+                            </select>
+                            <select class="form-control filter-select" id="date-filter">
+                                <option value="">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="transactions-list" id="transactions-list"></div>
+                </section>
+
+                <!-- Analytics Page -->
+                <section id="analytics" class="page">
+                    <div class="section-header">
+                        <h2>Spending Analytics</h2>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="chart-card">
+                            <h3>Category Distribution</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="category-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Monthly Trends</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="trend-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card full-width">
+                            <h3>Daily Spending</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="daily-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Budget Page -->
+                <section id="budget" class="page">
+                    <div class="section-header">
+                        <h2>Budget Management</h2>
+                        <button class="btn btn--primary" id="reset-budgets">Reset to Defaults</button>
+                    </div>
+                    <div class="budget-form" id="budget-form"></div>
+                    <div class="budget-summary">
+                        <h3>Total Monthly Budget: <span id="total-budget">₹0</span></h3>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Floating Add Button -->
+        <button class="fab" id="add-expense-fab">+</button>
+
+        <!-- Add Expense Modal -->
+        <div class="modal hidden" id="add-expense-modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Expense</h3>
+                    <button class="modal-close" id="close-add-modal">&times;</button>
+                </div>
+                <form class="expense-form" id="expense-form">
+                    <div class="form-group">
+                        <label class="form-label" for="expense-amount">Amount (₹)</label>
+                        <input type="number" class="form-control" id="expense-amount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="expense-category">Category</label>
+                        <select class="form-control" id="expense-category" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="expense-description">Description</label>
+                        <input type="text" class="form-control" id="expense-description" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="expense-date">Date</label>
+                        <input type="date" class="form-control" id="expense-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="expense-payment">Payment Method</label>
+                        <select class="form-control" id="expense-payment" required></select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn--secondary" id="cancel-add">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Add Expense</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Expense Modal -->
+        <div class="modal hidden" id="edit-expense-modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Edit Expense</h3>
+                    <button class="modal-close" id="close-edit-modal">&times;</button>
+                </div>
+                <form class="expense-form" id="edit-expense-form">
+                    <div class="form-group">
+                        <label class="form-label" for="edit-expense-amount">Amount (₹)</label>
+                        <input type="number" class="form-control" id="edit-expense-amount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="edit-expense-category">Category</label>
+                        <select class="form-control" id="edit-expense-category" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="edit-expense-description">Description</label>
+                        <input type="text" class="form-control" id="edit-expense-description" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="edit-expense-date">Date</label>
+                        <input type="date" class="form-control" id="edit-expense-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="edit-expense-payment">Payment Method</label>
+                        <select class="form-control" id="edit-expense-payment" required></select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn--secondary" id="cancel-edit">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Update Expense</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notifications"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
